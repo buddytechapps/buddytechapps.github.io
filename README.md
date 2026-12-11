@@ -1,2 +1,2 @@
-# buddytechapps.github.io
-Buddy Tech – Official Developer Website
+# Buddy Tech website
+Static GitHub Pages site. Upload all files and folders at repository root, enable Pages from main / root. Keep the old site active until migration is approved. Verify app-ads.txt against current dashboard before changing Play listing. Privacy policy links to existing policy; no new legal claims have been drafted. DriveReady UK privacy policy and terms require confirmed data practices before publication. No online PDF processing implemented yet.
