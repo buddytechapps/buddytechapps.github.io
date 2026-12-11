@@ -1,0 +1,3 @@
+google.com, pub-8925785213547324, DIRECT, f08c47fec0942fa0
+advergic.com, 65Z3XmUQLWeVG6gQ, DIRECT
+google.com, pub-7124106569313574, RESELLER, f08c47fec0942fa0
