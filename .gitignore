@@ -1,0 +1,6 @@
+# Never commit deployment secrets
+*.local.php
+.env
+.env.*
+cms-media/*
+!cms-media/.htaccess

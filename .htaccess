@@ -1,0 +1,14 @@
+# Hostinger only; GitHub Pages continues serving the existing static files.
+Options -Indexes
+<IfModule mod_headers.c>
+    SetEnvIfNoCase Host "^(www\.)?buddytechapps\.com(:443)?$" bt_production
+    Header always set X-Robots-Tag "noindex, nofollow" env=!bt_production
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+RewriteEngine On
+RewriteRule ^(?:\.git(?:/|$)|server(?:/|$)|cms/(?:setup|bootstrap|tests|schema|config)(?:[./]|$)) - [F,L,NC]
+RewriteRule ^(?:index\.html)?$ cms/public.php [L]
+RewriteRule ^(blog|guides)$ $1/ [R=301,L]
+RewriteRule ^(blog|guides)/$ cms/public.php [L]
+RewriteRule ^(blog|guides)/[a-z0-9-]+\.html$ cms/public.php [L]
+RewriteRule ^sitemap\.xml$ cms/public.php [L]
