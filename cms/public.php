@@ -18,7 +18,9 @@ function inputQuery(string $name,int $limit): string {
 function outputPage(string $html): never { header('Content-Type: text/html; charset=UTF-8'); echo $html; exit; }
 try {
     if ($home) {
-        $html = file_get_contents($static);
+        ob_start();
+        try { require SITE_ROOT.'/home.php'; $html=(string)ob_get_clean(); }
+        catch (Throwable $e) { ob_end_clean(); throw $e; }
         foreach (['guides'=>'Latest Android guides','blog'=>'Latest gaming news'] as $s=>$title) {
             $rows = published($s,'','',4);
             if (!$rows) continue;

@@ -6,9 +6,15 @@ Options -Indexes
     Header always set X-Content-Type-Options "nosniff"
 </IfModule>
 RewriteEngine On
-RewriteRule ^(?:\.git(?:/|$)|server(?:/|$)|cms/(?:setup|bootstrap|tests|schema|config)(?:[./]|$)) - [F,L,NC]
+RewriteRule ^(?:\.git(?:/|$)|server(?:/|$)|cms/(?:setup|bootstrap|tests|schema|config|pages|layout)(?:[./]|$)) - [F,L,NC]
 RewriteRule ^(?:index\.html)?$ cms/public.php [L]
 RewriteRule ^(blog|guides)$ $1/ [R=301,L]
 RewriteRule ^(blog|guides)/$ cms/public.php [L]
 RewriteRule ^(blog|guides)/[a-z0-9-]+\.html$ cms/public.php [L]
 RewriteRule ^sitemap\.xml$ cms/public.php [L]
+
+# Shared layout and managed app/service pages. Preserve legacy URLs.
+RewriteRule ^(?:includes(?:/|$)|home\.php$) - [F,L,NC]
+RewriteRule ^(?:about|contact)\.html$ page.php [L]
+RewriteRule ^(pdf-master|cv-maker|touchx|unravel|doodlejoy|fruit-fusion|brick-rush|driveready-uk)/(?:index\.html)?$ page.php [L]
+RewriteRule ^services/(?:index\.html|portfolio\.html|website-development\.html|android-development\.html|maintenance\.html|custom-software\.html|quote\.html)?$ page.php [L]

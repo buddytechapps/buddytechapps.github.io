@@ -1,7 +1,7 @@
 name: CMS checks
 on:
   push:
-    branches: ['feature/database-cms']
+    branches: ['feature/database-cms', 'feature/cms-page-management']
   pull_request:
     paths: ['cms/**', '.htaccess', '.github/workflows/cms-check.yml']
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: PHP syntax
         run: |
           php -v
-          for f in cms/*.php; do php -l "$f" || exit 1; done
+          for f in cms/*.php includes/*.php home.php page.php; do php -l "$f" || exit 1; done
       - name: Renderer tests
         run: php cms/tests.php
       - name: Database import and visibility tests

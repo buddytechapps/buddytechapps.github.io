@@ -9,11 +9,31 @@ check(!str_contains(bodyHtml('<script>alert(1)</script>'),'<script>'),'HTML is e
 check(!str_contains(bodyHtml('[x](javascript:alert)'),'href='),'unsafe link is not clickable');
 check(str_contains(bodyHtml('[source](https://example.com/page)'),'href="https://example.com/page"'),'HTTPS links rendered');
 check(str_contains(bodyHtml("## Heading\n- One\n- Two"),'<h2>Heading</h2><ul><li>One</li><li>Two</li></ul>'),'headings and lists');
+check(managedPagePath('/pdf-master/')==='/pdf-master/index.html' && managedPagePath('/services/')==='/services/index.html' && managedPagePath('/../cms/config.php')===null && managedPagePath('/pdf-master/privacy-policy.html')===null,'managed page routing');
+foreach (managedPages() as $path=>$name) {
+    $source=pageSource($path); $fields=pageFields($source,$path);
+    check(isset($fields['seo_title'],$fields['description']),'editable metadata: '.$path);
+    check(renderPageFields($source,$path,[])===$source,'no overrides preserve source: '.$path);
+}
+$sample='<title>Before</title><meta name="description" content="Old"><main><h1>Original</h1><p>Keep <a href="/contact.html">link</a></p><p>Other</p></main><footer>Footer</footer><script src="/test.js"></script>';
+$updated=renderPageFields($sample,'/about.html',['text_0'=>'<script>alert(1)</script>','text_1'=>'New copy','description'=>'A "quote"','seo_title'=>'New & title']);
+check(str_contains($updated,'<h1>&lt;script&gt;alert(1)&lt;/script&gt;</h1>') && str_contains($updated,'<p>New copy</p>') && str_contains($updated,'<a href="/contact.html">link</a>') && str_contains($updated,'content="A &quot;quote&quot;"'),'page overrides escape output and preserve rich content');
+check(!str_contains(sharedLayout($sample),'</body>') && str_contains(sharedLayout($sample),'<script src="/test.js"></script>'),'shared footer preserves trailing scripts');
+check(!isset(pageFields(pageSource('/services/quote.html'),'/services/quote.html')['text_0']),'quote form copy protected');
+
 if (!in_array('--database',$argv,true)) exit;
 $pdo=db();
 check((int)$pdo->query("SELECT COUNT(*) FROM bt_articles WHERE legacy_html IS NOT NULL")->fetchColumn()>=5,'legacy article import');
 foreach ($pdo->query("SELECT section,slug,legacy_html FROM bt_articles WHERE legacy_html IS NOT NULL") as $a)
     check($a['legacy_html']===file_get_contents(SITE_ROOT.articlePath($a)),'legacy article unchanged: '.$a['slug']);
+$source=pageSource('/about.html'); $hash=hash('sha256',$source);
+$fields=pageFields($source,'/about.html');
+$fields['seo_title']='Testing CMS page';
+saveManagedPage($pdo,'/about.html',$hash,$fields);
+check(pageOverrides($pdo,'/about.html',$source)['seo_title']==='Testing CMS page','page changes stored');
+check(pageOverrides($pdo,'/about.html',$source.' ')===[],'stale page overrides ignored');
+saveManagedPage($pdo,'/about.html',$hash,[],true);
+check(pageOverrides($pdo,'/about.html',$source)===[],'reset restores original');
 $pdo->beginTransaction();
 try {
     $s=$pdo->prepare("INSERT INTO bt_articles (section,slug,title,seo_title,description,body,status,publish_at) VALUES ('blog',?,?,?,?,?,?,?)");

@@ -1,0 +1,3 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d1b"><meta name="description" content="<?= esc($pageDescription) ?>"><title><?= esc($pageTitle) ?></title><link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/services.css"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/analytics-consent.css"><script src="/assets/analytics-consent.js" defer data-analytics="on"></script><?= $pageStyle ?? '' ?></head>
+<body>

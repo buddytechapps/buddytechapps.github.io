@@ -2,6 +2,8 @@
 declare(strict_types=1);
 const SITE_ROOT = __DIR__ . '/..';
 const CANONICAL = 'https://buddytechapps.com';
+require __DIR__.'/layout.php';
+require __DIR__.'/pages.php';
 function esc(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function config(): array {
     // Must reside outside public_html. No default credentials and no web installer.
@@ -81,6 +83,7 @@ function cards(array $rows, string $heading = 'h2'): string {
 function publicTemplate(string $section, string $content, ?array $article=null): string {
     $html = file_get_contents(SITE_ROOT.'/'.$section.'/index.html');
     if ($html === false) throw new RuntimeException('Missing template');
+    $html = sharedLayout($html);
     $html = preg_replace_callback('~<main\b[^>]*>.*?</main>~s', fn()=>'<main id="main" class="wrap page-content">'.$content.'</main>', $html, 1);
     $html = str_replace('</head>', '<link rel="stylesheet" href="/cms/public.css"></head>', $html);
     if ($article !== null) {
