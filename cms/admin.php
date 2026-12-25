@@ -67,7 +67,11 @@ try {
         } elseif (empty($_SESSION['admin'])) { http_response_code(403); exit('Sign in first.'); }
         elseif ($action==='logout') {
             $_SESSION=[]; session_destroy(); setcookie(session_name(),'', ['expires'=>time()-3600,'path'=>'/cms/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']); redirectAdmin();
-         } elseif ($action==='save_page') {
+          } elseif ($action==='save_enquiry') {
+            $id=(int)formVal('id');
+            enquirySaveNotes($pdo,$id,formVal('status'),formVal('notes'));
+            redirectAdmin('?enquiries=1&request='.$id.'&saved=1');
+        } elseif ($action==='save_page') {
             $path=formVal('path'); $values=$_POST['fields']??[];
             if (!is_array($values)) throw new InvalidArgumentException('Invalid page fields.');
             saveManagedPage($pdo,$path,formVal('source_hash'),$values,formVal('reset')==='1');
@@ -104,6 +108,7 @@ try {
     }
     $notice=$error!==''?'<p class="notice error" role="alert">'.esc($error).'</p>':'';
     if (empty($_SESSION['admin'])) adminPage('<section class="login"><h1>Sign in</h1>'.$notice.'<form method="post">'.token().'<input type="hidden" name="action" value="login"><label>Admin password<input type="password" name="password" autocomplete="current-password" required></label><button>Sign in</button></form></section>');
+    if (isset($_GET['enquiries'])) enquiryAdmin($pdo);
     if (isset($_GET['pages'])) pageAdmin($pdo);
     $edit=isset($_GET['edit'])?(int)$_GET['edit']:null;
     if ($edit!==null) {
@@ -116,7 +121,7 @@ try {
     }
     $rows=$pdo->query('SELECT * FROM bt_articles ORDER BY updated_at DESC,id DESC LIMIT 500')->fetchAll();
     $counts=['draft'=>0,'published'=>0,'archived'=>0]; foreach($rows as $a) $counts[$a['status']]++;
-    $body='<p><a href="/cms/admin.php?pages=1">Manage app and service pages →</a></p><div class="toolbar"><div><h1>Articles</h1><p class="muted">'.count($rows).' articles · '.$counts['draft'].' drafts · '.$counts['published'].' published or scheduled</p></div><a class="button" href="?edit=0">New article</a></div><div class="panel table-wrap"><table><thead><tr><th>Title</th><th>Section</th><th>Status</th><th>Publish (UTC)</th><th>Action</th></tr></thead><tbody>';
+    $body='<p><a href="/cms/admin.php?pages=1">Manage app and service pages →</a> · <a href="/cms/admin.php?enquiries=1">Enquiries →</a></p><div class="toolbar"><div><h1>Articles</h1><p class="muted">'.count($rows).' articles · '.$counts['draft'].' drafts · '.$counts['published'].' published or scheduled</p></div><a class="button" href="?edit=0">New article</a></div><div class="panel table-wrap"><table><thead><tr><th>Title</th><th>Section</th><th>Status</th><th>Publish (UTC)</th><th>Action</th></tr></thead><tbody>';
     foreach ($rows as $a) {
         $state=$a['status']==='published'&&$a['publish_at']>gmdate('Y-m-d H:i:s')?'scheduled':$a['status'];
         $body.='<tr><td><strong>'.esc($a['title']).'</strong><small>'.esc($a['slug']).'</small></td><td>'.esc(sectionName($a['section'])).'</td><td><span class="status">'.esc($state).'</span></td><td>'.esc((string)$a['publish_at']).'</td><td>'.($a['legacy_html']!==null?'<a href="'.esc(articlePath($a)).'">View original</a>': '<a href="?edit='.$a['id'].'">Edit</a>').'</td></tr>';

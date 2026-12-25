@@ -21,6 +21,11 @@ check(str_contains($updated,'<h1>&lt;script&gt;alert(1)&lt;/script&gt;</h1>') &&
 check(!str_contains(sharedLayout($sample),'</body>') && str_contains(sharedLayout($sample),'<script src="/test.js"></script>'),'shared footer preserves trailing scripts');
 check(!isset(pageFields(pageSource('/services/quote.html'),'/services/quote.html')['text_0']),'quote form copy protected');
 
+$secret=str_repeat('a',64); $raw='{"action":"test"}'; $ts=(string)time(); $sign=hash_hmac('sha256',$ts.'.'.$raw,$secret);
+check(enquirySigned($secret,$ts,$sign,$raw,time())&&!enquirySigned($secret,$ts,$sign,$raw.' ',time())&&!enquirySigned($secret,$ts,$sign,$raw,time()+301),'CRM rejects modified or stale messages');
+$d=['request_id'=>str_repeat('a',32),'kind'=>'support','name'=>'Test Person','email'=>'test@example.com','app'=>'pdf-master','details'=>'Synthetic support request'];
+check(enquiryData($d)['app']==='pdf-master','valid request');
+try { enquiryData(array_replace($d,['email'=>'not-email'])); throw new RuntimeException('Invalid email accepted'); } catch (InvalidArgumentException $e) { echo "PASS: invalid enquiry rejected\n"; }
 if (!in_array('--database',$argv,true)) exit;
 $pdo=db();
 check((int)$pdo->query("SELECT COUNT(*) FROM bt_articles WHERE legacy_html IS NOT NULL")->fetchColumn()>=5,'legacy article import');
@@ -34,6 +39,14 @@ check(pageOverrides($pdo,'/about.html',$source)['seo_title']==='Testing CMS page
 check(pageOverrides($pdo,'/about.html',$source.' ')===[],'stale page overrides ignored');
 saveManagedPage($pdo,'/about.html',$hash,[],true);
 check(pageOverrides($pdo,'/about.html',$source)===[],'reset restores original');
+enquiryTable($pdo);
+$pdo->beginTransaction();
+try {
+$d['request_id']=bin2hex(random_bytes(16)); check(enquiryStore($pdo,$d)&&!enquiryStore($pdo,$d),'request stored once');
+enquiryDelivery($pdo,$d['request_id'],'sent');
+$s=$pdo->prepare('SELECT id,delivery FROM bt_enquiries WHERE request_id=?');$s->execute([$d['request_id']]);$q=$s->fetch();check($q['delivery']==='sent','notification status stored');
+enquirySaveNotes($pdo,(int)$q['id'],'contacted','Synthetic note');
+} finally { $pdo->rollBack(); }
 $pdo->beginTransaction();
 try {
     $s=$pdo->prepare("INSERT INTO bt_articles (section,slug,title,seo_title,description,body,status,publish_at) VALUES ('blog',?,?,?,?,?,?,?)");

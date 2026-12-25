@@ -4,6 +4,7 @@ const SITE_ROOT = __DIR__ . '/..';
 const CANONICAL = 'https://buddytechapps.com';
 require __DIR__.'/layout.php';
 require __DIR__.'/pages.php';
+require __DIR__.'/enquiries.php';
 function esc(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 function config(): array {
     // Must reside outside public_html. No default credentials and no web installer.

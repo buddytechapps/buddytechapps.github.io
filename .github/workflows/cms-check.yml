@@ -1,7 +1,7 @@
 name: CMS checks
 on:
   push:
-    branches: ['feature/database-cms', 'feature/cms-page-management']
+    branches: ['feature/database-cms', 'feature/cms-page-management', 'feature/cms-enquiries']
   pull_request:
     paths: ['cms/**', '.htaccess', '.github/workflows/cms-check.yml']
 permissions:
@@ -30,6 +30,8 @@ jobs:
           for f in cms/*.php includes/*.php home.php page.php; do php -l "$f" || exit 1; done
       - name: Renderer tests
         run: php cms/tests.php
+      - name: Enquiry Worker tests
+        run: node server/enquiry-tests.mjs
       - name: Database import and visibility tests
         run: |
           cat > ../buddytech-cms-config.php <<'PHP'
