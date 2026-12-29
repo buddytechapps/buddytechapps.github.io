@@ -1,0 +1,40 @@
+name: CMS checks
+on:
+  push:
+    branches: ['feature/database-cms']
+  pull_request:
+    paths: ['cms/**', '.htaccess', '.github/workflows/cms-check.yml']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test-only
+          MYSQL_DATABASE: buddytech_test
+          MYSQL_USER: cms_test
+          MYSQL_PASSWORD: test-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax
+        run: |
+          php -v
+          for f in cms/*.php; do php -l "$f" || exit 1; done
+      - name: Renderer tests
+        run: php cms/tests.php
+      - name: Database import and visibility tests
+        run: |
+          cat > ../buddytech-cms-config.php <<'PHP'
+          <?php return ['host'=>'127.0.0.1','database'=>'buddytech_test','username'=>'cms_test','password'=>'test-only','admin_password_hash'=>'not used by tests'];
+          PHP
+          php cms/setup.php
+          php cms/setup.php
+          php cms/tests.php --database
