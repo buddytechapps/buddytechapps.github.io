@@ -17,6 +17,11 @@ with tempfile.TemporaryDirectory() as td:
     jpg1=p/'photo.jpg'; jpg2=p/'second.jpg'
     Image.effect_noise((1100,800),90).convert('RGB').save(jpg1,quality=100,subsampling=0)
     Image.new('RGB',(500,900),'blue').save(jpg2,quality=95)
+    png=p/'transparent.png';webp=p/'photo.webp';bmp=p/'photo.bmp';unsupported=p/'bad.png'
+    Image.new('RGBA',(350,250),(255,0,0,80)).save(png)
+    Image.new('RGB',(420,310),'green').save(webp)
+    Image.new('RGB',(260,180),'yellow').save(bmp)
+    unsupported.write_bytes(b'not an image')
     direct=p/'direct.pdf';Image.open(jpg1).save(direct,'PDF',quality=100,subsampling=0)
     photo=p/'photo.pdf'
     c=canvas.Canvas(str(photo),pageCompression=0);c.drawString(60,740,'Photo text');c.drawImage(str(jpg1),60,100,width=480,height=350);c.showPage();c.save()
@@ -69,6 +74,18 @@ with tempfile.TemporaryDirectory() as td:
             assert int(converted.pages[1].mediabox.width)==1100;print('PASS JPG conversion, order and dimensions')
             page.locator('#quality').select_option('letter')
             converted=PdfReader(io.BytesIO(download()));assert int(converted.pages[0].mediabox.width)==612;print('PASS US Letter conversion')
+            open_tool('jpg-to-pdf.html');upload(jpg2,png,webp,bmp)
+            page.get_by_role('button',name='Move transparent.png up').click()
+            page.locator('#quality').select_option('fit')
+            converted=PdfReader(io.BytesIO(download()))
+            assert [(int(x.mediabox.width),int(x.mediabox.height)) for x in converted.pages]==[(350,250),(500,900),(420,310),(260,180)]
+            # PNG transparency survives into an image soft mask.
+            images=converted.pages[0]['/Resources']['/XObject']
+            assert any('/SMask' in x.get_object() for x in images.values())
+            print('PASS mixed JPG/PNG/WebP/BMP ordering, page sizes and PNG transparency')
+            page.locator('#clear').click();upload(unsupported)
+            assert page.locator('#run').is_disabled() and 'Unsupported image format' in page.locator('#status').inner_text()
+            print('PASS unsupported image rejection')
             page.set_viewport_size({'width':390,'height':844});open_tool('merge-pdf.html');upload(a,b)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             print('PASS mobile no horizontal overflow')

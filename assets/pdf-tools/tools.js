@@ -1,11 +1,11 @@
 (() => {
   'use strict';
-  const mode = document.body.dataset.pdfTool;
+  const mode = document.body.dataset.pdfTool === 'jpg' ? 'image' : document.body.dataset.pdfTool;
   if (!mode) return;
   const $ = id => document.getElementById(id);
   const input = $('pdf-input'), drop = $('dropzone'), list = $('file-list'), status = $('status');
   const form = $('pdf-form'), run = $('run'), clear = $('clear'), pages = $('pages');
-  const quality = $('quality'), multi = mode === 'merge' || mode === 'jpg';
+  const quality = $('quality'), multi = mode === 'merge' || mode === 'image';
   const output = $('output'), download = $('download'), details = $('output-details');
   const maxBytes = 75 * 1024 * 1024, maxPages = 500, maxFiles = 20;
   let files = [], busy = false, url = null;
@@ -35,7 +35,7 @@
       const li = document.createElement('li'); li.className = 'file-row';
       const info = document.createElement('div'); info.className = 'file-info';
       const filename = document.createElement('strong'); filename.textContent = entry.file.name;
-      const meta = document.createElement('span'); meta.textContent = (mode === 'jpg' ? entry.width + ' × ' + entry.height + ' px' : entry.doc.getPageCount() + ' pages') + ' · ' + size(entry.file.size);
+      const meta = document.createElement('span'); meta.textContent = (mode === 'image' ? entry.width + ' × ' + entry.height + ' px' : entry.doc.getPageCount() + ' pages') + ' · ' + size(entry.file.size);
       info.append(filename, meta);
       const actions = document.createElement('div'); actions.className = 'file-actions';
       function action(label, text, handler, boundary = false) {
@@ -52,12 +52,12 @@
       action('Remove ' + entry.file.name, 'Remove', () => files.splice(index, 1));
       li.append(info, actions); list.append(li);
     });
-    $('selected-summary').textContent = files.length ? files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + (mode === 'jpg' ? files.length + ' output pages' : files.reduce((s, f) => s + f.doc.getPageCount(), 0) + ' pages') : 'No files selected';
+    $('selected-summary').textContent = files.length ? files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + (mode === 'image' ? files.length + ' output pages' : files.reduce((s, f) => s + f.doc.getPageCount(), 0) + ' pages') : 'No files selected';
     controls();
   }
   function errorText(error) {
     if (/encrypted|password/i.test(String(error.message))) return 'Password-protected or encrypted PDFs are not supported. Select an authorised unencrypted copy.';
-    if (mode === 'jpg') return 'This JPEG could not be read or processed. Check the image and try a smaller file.';
+    if (mode === 'image') return /^(Unsupported image format|Image exceeds|Combined images exceed|Encoded images exceed)/.test(error.message) ? error.message : 'This image could not be read or processed. Check the file and try a smaller image.';
     return 'This PDF could not be read or processed. Check that it opens normally and try a smaller or unprotected file.';
   }
   async function add(fileList) {
@@ -68,19 +68,22 @@
     if (!multi && incoming.length !== 1) { busy = false; controls(); say('Please choose one PDF at a time.', true); return; }
     const next = multi ? files.slice() : [];
     for (const file of incoming) {
-      if (mode !== 'jpg' && !/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { errors.push(file.name + ': not a PDF.'); continue; }
+      if (mode !== 'image' && !/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { errors.push(file.name + ': not a PDF.'); continue; }
       if (!file.size || next.length >= maxFiles || next.reduce((s, f) => s + f.file.size, 0) + file.size > maxBytes) { errors.push(file.name + ': empty file or file-size/count limit reached.'); continue; }
       try {
-        if (mode === 'jpg') {
-          if (!/\.jpe?g$/i.test(file.name) && file.type !== 'image/jpeg') throw new Error('Select a JPEG image.');
-          const raw = new Uint8Array(await file.arrayBuffer());
-          if (raw[0] !== 255 || raw[1] !== 216) throw new Error('Select a JPEG image.');
-          // Browser JPEG decoder applies EXIF orientation; process one bitmap at a time.
+        if (mode === 'image') {
+          const format = await imageFormat(file);
+          if (!format) throw new Error('Unsupported image format. Choose JPG, PNG, WebP or BMP.');
+          // Native decoder applies orientation; JPEG stays JPEG, other formats use lossless PNG.
           const bitmap = await createImageBitmap(file);
           try {
-            if (bitmap.width * bitmap.height > 25000000) throw new Error('Image too large; maximum 25 megapixels.');
-            const jpeg = await encodeBitmap(bitmap, 0.95);
-            next.push({file, jpeg, width:bitmap.width, height:bitmap.height});
+            const pixels = bitmap.width * bitmap.height;
+            if (!pixels || pixels > 25000000) throw new Error('Image exceeds the 25 megapixel limit.');
+            if (next.reduce((n, f) => n + f.width*f.height, 0) + pixels > 100000000) throw new Error('Combined images exceed the 100 megapixel limit.');
+            const outputFormat = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+            const encoded = await encodeBitmap(bitmap, 0.95, outputFormat);
+            if (next.reduce((n, f) => n + f.encoded.byteLength, 0) + encoded.byteLength > 150*1024*1024) throw new Error('Encoded images exceed the 150 MB working limit. Use fewer or smaller images.');
+            next.push({file, encoded, outputFormat, width:bitmap.width, height:bitmap.height});
           } finally { bitmap.close(); }
           continue;
         }
@@ -115,15 +118,24 @@
     for (const page of await result.copyPages(doc, indices)) result.addPage(page);
     return result.save();
   }
-  async function encodeBitmap(bitmap, q) {
+  async function imageFormat(file) {
+    const a = new Uint8Array(await file.slice(0,16).arrayBuffer());
+    const magic = (...bytes) => bytes.every((b,i) => a[i] === b);
+    if (magic(255,216,255)) return 'jpeg';
+    if (magic(137,80,78,71,13,10,26,10)) return 'png';
+    if (magic(82,73,70,70) && a[8]===87 && a[9]===69 && a[10]===66 && a[11]===80) return 'webp';
+    if (magic(66,77)) return 'bmp';
+    return null;
+  }
+  async function encodeBitmap(bitmap, q, format = 'image/jpeg') {
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width; canvas.height = bitmap.height;
-    const ctx = canvas.getContext('2d', {alpha:false});
+    const ctx = canvas.getContext('2d', {alpha:format === 'image/png'});
     if (!ctx) throw new Error('Canvas unavailable');
     ctx.drawImage(bitmap, 0, 0);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',q));
+    const blob = await new Promise(resolve => canvas.toBlob(resolve,format,q));
     canvas.width = canvas.height = 1;
-    if (!blob) throw new Error('Image encoding failed');
+    if (!blob || blob.type !== format) throw new Error('Image encoding failed');
     return new Uint8Array(await blob.arrayBuffer());
   }
   async function compressPdf(entry, setting) {
@@ -172,10 +184,10 @@
     await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
     try {
       let bytes, filename, mime = 'application/pdf', description;
-      if (mode === 'jpg') {
+      if (mode === 'image') {
         const doc = await PDFLib.PDFDocument.create();
         for (const entry of files) {
-          const image = await doc.embedJpg(entry.jpeg);
+          const image = await (entry.outputFormat === 'image/jpeg' ? doc.embedJpg(entry.encoded) : doc.embedPng(entry.encoded));
           const dimensions = quality.value === 'fit' ? [image.width * Math.min(1, 14400/Math.max(image.width,image.height)), image.height * Math.min(1,14400/Math.max(image.width,image.height))] : quality.value === 'letter' ? [612,792] : [595.28,841.89];
           const page = doc.addPage(dimensions), margin = quality.value === 'fit' ? 0 : 24;
           const factor = Math.min((dimensions[0]-2*margin)/image.width,(dimensions[1]-2*margin)/image.height);
