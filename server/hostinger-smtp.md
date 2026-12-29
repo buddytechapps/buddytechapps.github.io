@@ -1,0 +1,9 @@
+# Hostinger SMTP enquiry migration
+
+Deploy this commit to the Hostinger CMS checkout (based on feature/cms-enquiries), **not** the static GitHub Pages main branch. The quote and support forms keep existing markup, Turnstile widget/action, request IDs, CRM records, and delivery status. The v3 script POSTs to the HTTPS same-origin PHP endpoint instead of the Cloudflare Worker. Do not disable the previous Worker until both live forms have been verified; old cached pages can still submit to it.
+
+Prerequisites: PHP 8.1+ with cURL, OpenSSL, mbstring and PDO MySQL; Composer; existing CMS database and enquiry table; outgoing SMTP port 465; the existing Turnstile widget secret. From public_html, make a sibling directory `../buddytech-mail` (not web-accessible), install PHPMailer there using `composer --working-dir=../buddytech-mail require 'phpmailer/phpmailer:^6.10' --no-interaction`, and create `../buddytech-mail/config.json` with keys `smtp_password` (the contact mailbox password) and `turnstile_secret` (the existing widget secret). Restrict permissions to the hosting user. Never commit or print either secret. Do not overwrite an existing config without verifying it first.
+
+The SMTP sender and recipient are contact@buddytechapps.com; Reply-To comes from the validated submitted email. Support mail is delivered to the same inbox. TLS certificate validation remains enabled.
+
+Run `php -l cms/enquiry-submit.php` before activating the commit and verify PHP extensions and Composer installation. Submit one labelled synthetic quote and one support request through the actual site, using your own test email. For each, confirm CRM storage and delivery status **sent**, actual inbox receipt, and Reply-To matching the submitted address. CRM success alone does not verify SMTP; a failed notification remains stored. If email fails, inspect the server error log (generic failure messages only) and fix configuration before decommissioning the old Worker.
