@@ -5,6 +5,7 @@
   const $ = id => document.getElementById(id);
   const input = $('pdf-input'), drop = $('dropzone'), list = $('file-list'), status = $('status');
   const form = $('pdf-form'), run = $('run'), clear = $('clear'), pages = $('pages');
+  const quality = $('quality'), multi = mode === 'merge' || mode === 'jpg';
   const output = $('output'), download = $('download'), details = $('output-details');
   const maxBytes = 75 * 1024 * 1024, maxPages = 500, maxFiles = 20;
   let files = [], busy = false, url = null;
@@ -22,6 +23,7 @@
   function controls() {
     input.disabled = busy; clear.disabled = busy || !files.length;
     if (pages) pages.disabled = busy;
+    if (quality) quality.disabled = busy;
     run.disabled = busy || files.length < (mode === 'merge' ? 2 : 1) || !window.PDFLib || (mode === 'split' && !window.fflate);
     form.setAttribute('aria-busy', String(busy));
     drop.classList.toggle('disabled', busy);
@@ -33,7 +35,7 @@
       const li = document.createElement('li'); li.className = 'file-row';
       const info = document.createElement('div'); info.className = 'file-info';
       const filename = document.createElement('strong'); filename.textContent = entry.file.name;
-      const meta = document.createElement('span'); meta.textContent = entry.doc.getPageCount() + ' pages · ' + size(entry.file.size);
+      const meta = document.createElement('span'); meta.textContent = (mode === 'jpg' ? entry.width + ' × ' + entry.height + ' px' : entry.doc.getPageCount() + ' pages') + ' · ' + size(entry.file.size);
       info.append(filename, meta);
       const actions = document.createElement('div'); actions.className = 'file-actions';
       function action(label, text, handler, boundary = false) {
@@ -43,40 +45,54 @@
         button.addEventListener('click', () => { invalidate(); handler(); render(); say('Files updated.'); });
         actions.append(button);
       }
-      if (mode === 'merge') {
+      if (multi) {
         action('Move ' + entry.file.name + ' up', '↑', () => { [files[index-1], files[index]] = [files[index], files[index-1]]; }, index === 0);
         action('Move ' + entry.file.name + ' down', '↓', () => { [files[index+1], files[index]] = [files[index], files[index+1]]; }, index === files.length - 1);
       }
       action('Remove ' + entry.file.name, 'Remove', () => files.splice(index, 1));
       li.append(info, actions); list.append(li);
     });
-    $('selected-summary').textContent = files.length ? files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + files.reduce((s, f) => s + f.doc.getPageCount(), 0) + ' pages' : 'No files selected';
+    $('selected-summary').textContent = files.length ? files.length + (files.length === 1 ? ' file' : ' files') + ' · ' + (mode === 'jpg' ? files.length + ' output pages' : files.reduce((s, f) => s + f.doc.getPageCount(), 0) + ' pages') : 'No files selected';
     controls();
   }
   function errorText(error) {
     if (/encrypted|password/i.test(String(error.message))) return 'Password-protected or encrypted PDFs are not supported. Select an authorised unencrypted copy.';
+    if (mode === 'jpg') return 'This JPEG could not be read or processed. Check the image and try a smaller file.';
     return 'This PDF could not be read or processed. Check that it opens normally and try a smaller or unprotected file.';
   }
   async function add(fileList) {
     if (busy || !fileList.length) return;
     if (!window.PDFLib) { say('The PDF engine could not load. Refresh this page and try again.', true); return; }
-    invalidate(); busy = true; controls(); say('Reading PDFs locally…');
+    invalidate(); busy = true; controls(); say('Reading files locally…');
     const incoming = Array.from(fileList), errors = [];
-    if (mode !== 'merge' && incoming.length !== 1) { busy = false; controls(); say('Please choose one PDF at a time.', true); return; }
-    const next = mode === 'merge' ? files.slice() : [];
+    if (!multi && incoming.length !== 1) { busy = false; controls(); say('Please choose one PDF at a time.', true); return; }
+    const next = multi ? files.slice() : [];
     for (const file of incoming) {
-      if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { errors.push(file.name + ': not a PDF.'); continue; }
+      if (mode !== 'jpg' && !/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { errors.push(file.name + ': not a PDF.'); continue; }
       if (!file.size || next.length >= maxFiles || next.reduce((s, f) => s + f.file.size, 0) + file.size > maxBytes) { errors.push(file.name + ': empty file or file-size/count limit reached.'); continue; }
       try {
+        if (mode === 'jpg') {
+          if (!/\.jpe?g$/i.test(file.name) && file.type !== 'image/jpeg') throw new Error('Select a JPEG image.');
+          const raw = new Uint8Array(await file.arrayBuffer());
+          if (raw[0] !== 255 || raw[1] !== 216) throw new Error('Select a JPEG image.');
+          // Browser JPEG decoder applies EXIF orientation; process one bitmap at a time.
+          const bitmap = await createImageBitmap(file);
+          try {
+            if (bitmap.width * bitmap.height > 25000000) throw new Error('Image too large; maximum 25 megapixels.');
+            const jpeg = await encodeBitmap(bitmap, 0.95);
+            next.push({file, jpeg, width:bitmap.width, height:bitmap.height});
+          } finally { bitmap.close(); }
+          continue;
+        }
         const doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { updateMetadata: false });
         const count = doc.getPageCount();
         if (!count || next.reduce((s, f) => s + f.doc.getPageCount(), 0) + count > maxPages) { errors.push(file.name + ': page limit reached or PDF has no pages.'); continue; }
         next.push({ file, doc });
       } catch (e) { errors.push(file.name + ': ' + errorText(e)); }
     }
-    if (next.length || mode === 'merge') files = next;
+    if (next.length || multi) files = next;
     busy = false; render();
-    say(errors.length ? errors.join(' ') : 'Ready. Choose your settings, then process the PDF.', errors.length > 0);
+    say(errors.length ? errors.join(' ') : 'Ready. Choose your settings, then process the files.', errors.length > 0);
   }
   function range(text, count) {
     const value = text.trim();
@@ -99,6 +115,56 @@
     for (const page of await result.copyPages(doc, indices)) result.addPage(page);
     return result.save();
   }
+  async function encodeBitmap(bitmap, q) {
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width; canvas.height = bitmap.height;
+    const ctx = canvas.getContext('2d', {alpha:false});
+    if (!ctx) throw new Error('Canvas unavailable');
+    ctx.drawImage(bitmap, 0, 0);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',q));
+    canvas.width = canvas.height = 1;
+    if (!blob) throw new Error('Image encoding failed');
+    return new Uint8Array(await blob.arrayBuffer());
+  }
+  async function compressPdf(entry, setting) {
+    // Only simple RGB JPEG streams are eligible. Other PDF content is left intact.
+    // Rewriting the original document keeps page text and geometry rather than rasterising.
+    const { PDFName, PDFRawStream, PDFNumber, PDFDocument } = PDFLib;
+    const original = new Uint8Array(await entry.file.arrayBuffer());
+    const doc = await PDFDocument.load(original, {updateMetadata:false});
+    const name = x => PDFName.of(x);
+    let count = 0;
+    if (setting !== 'compact') {
+      for (const [ref, stream] of doc.context.enumerateIndirectObjects()) {
+        if (!(stream instanceof PDFRawStream)) continue;
+        const d = stream.dict;
+        if (String(d.get(name('Subtype'))) !== '/Image' ||
+            String(d.get(name('Filter'))) !== '/DCTDecode' ||
+            String(d.get(name('ColorSpace'))) !== '/DeviceRGB' ||
+            String(d.get(name('BitsPerComponent'))) !== '8' ||
+            ['Decode','DecodeParms','SMask','Mask','ImageMask','Alternates','SMaskInData'].some(k => d.has(name(k)))) continue;
+        const w = Number(String(d.get(name('Width')))), h = Number(String(d.get(name('Height'))));
+        if (!(w > 0 && h > 0 && w*h <= 25000000)) continue;
+        let bitmap;
+        try {
+          const old = stream.getContents();
+          bitmap = await createImageBitmap(new Blob([old],{type:'image/jpeg'}),{imageOrientation:'none'});
+          if (bitmap.width !== w || bitmap.height !== h) continue;
+          const jpeg = await encodeBitmap(bitmap,Number(setting));
+          if (jpeg.byteLength >= old.byteLength) continue;
+          const dict = d.clone(doc.context);
+          dict.set(name('Length'),PDFNumber.of(jpeg.byteLength));
+          doc.context.assign(ref,PDFRawStream.of(dict,jpeg));
+          count++;
+        } catch (_) { /* unsupported JPEG stays unchanged */ }
+        finally { if (bitmap) bitmap.close(); }
+      }
+    }
+    const candidate = await doc.save({useObjectStreams:true, updateFieldAppearances:false});
+    if(candidate.byteLength >= original.byteLength) return {bytes:original, description:'No size reduction possible. Original file returned unchanged'};
+    const reduction = Math.round((1-candidate.byteLength/original.byteLength)*100);
+    return {bytes:candidate, description:size(original.byteLength)+' → '+size(candidate.byteLength)+' · '+reduction+'% smaller'+(count?' · '+count+' JPEG image(s) optimised':' · compact PDF structure')};
+  }
   async function process() {
     if (busy || run.disabled) return;
     invalidate(); busy = true; controls(); say('Processing your documents on this device…');
@@ -106,7 +172,21 @@
     await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
     try {
       let bytes, filename, mime = 'application/pdf', description;
-      if (mode === 'merge') {
+      if (mode === 'jpg') {
+        const doc = await PDFLib.PDFDocument.create();
+        for (const entry of files) {
+          const image = await doc.embedJpg(entry.jpeg);
+          const dimensions = quality.value === 'fit' ? [image.width * Math.min(1, 14400/Math.max(image.width,image.height)), image.height * Math.min(1,14400/Math.max(image.width,image.height))] : quality.value === 'letter' ? [612,792] : [595.28,841.89];
+          const page = doc.addPage(dimensions), margin = quality.value === 'fit' ? 0 : 24;
+          const factor = Math.min((dimensions[0]-2*margin)/image.width,(dimensions[1]-2*margin)/image.height);
+          const width=image.width*factor,height=image.height*factor;
+          page.drawImage(image,{x:(dimensions[0]-width)/2,y:(dimensions[1]-height)/2,width,height});
+        }
+        description = files.length+' pages · PDF'; bytes = await doc.save(); filename='images.pdf';
+      } else if (mode === 'compress') {
+        const result = await compressPdf(files[0],quality.value);
+        bytes=result.bytes; description=result.description; filename=safeName(files[0].file.name)+'-compressed.pdf';
+      } else if (mode === 'merge') {
         const doc = await PDFLib.PDFDocument.create();
         for (const entry of files) for (const page of await doc.copyPages(entry.doc, entry.doc.getPageIndices())) doc.addPage(page);
         description = doc.getPageCount() + ' pages · PDF'; bytes = await doc.save(); filename = 'merged.pdf';
@@ -149,6 +229,7 @@
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('dragging'); add(e.dataTransfer.files); });
   clear.addEventListener('click', () => { files = []; invalidate(); render(); say('Files cleared from this page.'); });
   if (pages) pages.addEventListener('input', invalidate);
+  if (quality) quality.addEventListener('change', invalidate);
   form.addEventListener('submit', e => { e.preventDefault(); process(); });
   window.addEventListener('pagehide', invalidate);
   render();
