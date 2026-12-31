@@ -1,0 +1,16 @@
+[
+  "image-colour-picker",
+  "colour-palette-generator",
+  "js-regex-tester",
+  "crop-image-to-shape",
+  "wifi-qr-code-generator",
+  "vcard-qr-code-generator",
+  "bulk-qr-code-generator",
+  "micro-qr-code-generator",
+  "qr-code-checker",
+  "itf-14-barcode-generator",
+  "pdf417-barcode-generator",
+  "aztec-barcode-generator",
+  "datamatrix-barcode-generator",
+  "isbn-barcode-generator"
+]
