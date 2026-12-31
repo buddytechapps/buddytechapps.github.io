@@ -1,0 +1,1032 @@
+{
+  "image-colour-picker": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "picker-canvas": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "x": {
+      "value": "0",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "y": {
+      "value": "0",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "colour-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "colour-palette-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "colour": {
+      "value": "#336699",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scheme": {
+      "value": "analogous",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "swatches": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "js-regex-tester": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "pattern": {
+      "value": "(\\w+)@(\\w+\\.\\w+)",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "flags": {
+      "value": "gi",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "alex@example.com and sam@example.org",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "crop-image-to-shape": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "shape": {
+      "value": "circle",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "width": {
+      "value": "512",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "height": {
+      "value": "512",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "focus-x": {
+      "value": "50",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "focus-y": {
+      "value": "50",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "radius": {
+      "value": "20",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "wifi-qr-code-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ssid": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "security": {
+      "value": "WPA",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "password": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "hidden-network": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ecc": {
+      "value": "L",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "vcard-qr-code-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "first": {
+      "value": "Alex",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "last": {
+      "value": "Rivera",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "org": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "title": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phone": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "email": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "url": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ecc": {
+      "value": "L",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "bulk-qr-code-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "https://buddytechapps.com/\nhttps://buddytechapps.com/tools/index.html\nBuddyTech — Spreading smiles everywhere.",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ecc": {
+      "value": "L",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "micro-qr-code-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "12345",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ecc": {
+      "value": "L",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "qr-code-checker": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "itf-14-barcode-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "1001234500001",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "pdf417-barcode-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "BuddyTech PDF417 example",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "aztec-barcode-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "BuddyTech Aztec example",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "datamatrix-barcode-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "BuddyTech Data Matrix example",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "isbn-barcode-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase3-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "978-0-306-40615-7",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "scale": {
+      "value": "4",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  }
+}
