@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict"),c=require("../assets/online-tools/phase2-core.js");
+assert.equal(c.aspect(1920,1080,1280,"width"),"Aspect ratio: 16:9\nWidth: 1280 px\nHeight: 720 px");
+assert.match(c.aspect(1920,1080,720,"height"),/Width: 1280/);assert.throws(()=>c.aspect(0,100,50,"width"));
+assert.equal(c.size(1024,"KiB","MiB"),"1 MiB\n1048576 bytes");assert.throws(()=>c.size(-1,"B","MB"));
+assert.equal(c.colour("#369").hex,"#336699");assert.equal(c.colour("hsl(210, 50%, 40%)").hex,"#336699");assert.equal(c.colour("rgb(255, 0, 0)").hex,"#FF0000");assert.throws(()=>c.colour("rgb(999,0,0)"));
+const ids=c.uuid(100).split("\n");assert.equal(new Set(ids).size,100);assert(ids.every(x=>/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x)));
+assert.match(c.countKeywords("red fox red","red"),/Phrase occurrences: 2/);assert.match(c.countKeywords("one\n\n two",""),/Unique words: 2/);
+assert.match(c.paragraph("one\r\n\r\ntwo\nthree"),/Paragraphs: 2/);assert.match(c.paragraph(" "),/Paragraphs: 0/);
+assert.match(c.frequency("banana",true,true),/"a": 3/);assert.match(c.japanese("日本語こんにちは"),/Kanji \(Han\): 3/);
+assert.match(c.similarity("hello world","hello world"),/Cosine similarity: 100.00%/);assert.match(c.similarity("hello","world"),/Cosine similarity: 0.00%/);assert.throws(()=>c.similarity("","x"));
+assert(c.shuffle("abc","all",20).split("\n").every(w=>[...w].sort().join("")==="abc"));assert.equal(c.fakeWords(10,2).split("\n").length,10);
+assert.match(c.win(12,6,2),/Win percentage: 60.00%/);assert.match(c.win(12,6,2),/65.00%/);assert.throws(()=>c.win(0,0,0));
+assert.match(c.typeScript('{"id":42,"tags":["a",2]}',"Api"),/"tags": Array<string \| number>/);assert.throws(()=>c.typeScript("broken","Api"));assert.throws(()=>c.typeScript('{}',"class"));
+assert.deepEqual(c.imageFit(1200,800,600,600,"fit"),{w:600,h:400,x:0,y:0,dw:600,dh:400});assert.deepEqual(c.imageFit(400,200,112,112,"contain"),{w:112,h:112,x:0,y:28,dw:112,dh:56});
+console.log("All Phase 2 core tests passed.");
