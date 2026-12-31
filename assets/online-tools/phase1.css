@@ -1,0 +1,27 @@
+/* Phase 1 additions inherit BuddyTech's online-tool styles. */
+.phase1 .pdf-field textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;line-height:1.45;min-height:80px;overflow-wrap:normal;color-scheme:light}
+.phase1 .p1-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.phase1 .p1-fields>*{min-width:0}
+.phase1 .p1-checks{display:flex;gap:12px 24px;flex-wrap:wrap;margin:18px 0 4px;align-items:center}
+.phase1 .p1-check{display:inline-flex;align-items:center;gap:8px;font-size:.91rem;font-weight:600}
+.phase1 .p1-check input{width:18px;height:18px;accent-color:#23558d;flex:none}
+.phase1 .tool-result.error{color:#9b202f}
+.phase1 .p1-output textarea{background:#f6f8fb}
+.phase1 .tool-result:empty{display:none}
+.phase1 .p1-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-top:18px}
+.phase1 .p1-swatches:empty{display:none}
+.phase1 .p1-swatch{border:1px solid #bcc9d6;border-radius:8px;min-height:78px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;overflow:hidden;padding:0}
+.phase1 .p1-swatch span{padding:7px 3px;background:#fff;color:#17263a;display:block;width:100%;font:600 .8rem ui-monospace,monospace}
+.phase1 .p1-gradient-box{display:grid;place-items:center;text-align:center;background:#fff;border:1px solid #dce2e8;border-radius:12px;min-height:145px;margin-top:18px;padding:20px}
+.phase1 #preview-text{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;color:#23558d;overflow-wrap:anywhere;max-width:100%}
+.phase1 .p1-icon-preview{display:block;width:min(100%,220px);height:auto;aspect-ratio:1;border:1px solid #dce2e8;margin-top:16px;border-radius:8px}
+.phase1 .p1-icon-preview[hidden]{display:none}
+.phase1 .p1-categories{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;min-height:0;margin:0 0 26px}
+.phase1 .p1-categories a{border:1px solid #dce2e8;border-radius:8px;background:#f3f6fa;color:#23558d;padding:7px 12px;font-size:.92rem}
+.phase1 .p1-index-group{margin-top:35px}
+.phase1 .p1-index-group h2{font-size:1.6rem}
+.phase1 .p1-index-group .tool-card h3,.phase1 .p1-index-group .tool-card h2{font-size:1.17rem;letter-spacing:-.025em;color:var(--pdf-text)}
+.phase1 .p1-index-group .pdf-grid{margin-top:14px}
+.phase1 .tool-icon{font-size:1.15rem}
+.phase1 .pdf-info h3{font-size:1.15rem;margin-top:5px}
+@media(max-width:650px){.phase1 .p1-fields{grid-template-columns:1fr}.phase1 .p1-swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
