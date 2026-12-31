@@ -1,0 +1,1242 @@
+{
+  "xml-formatter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "<catalog><book id=\"1\"><title>Example</title></book></catalog>",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "indent": {
+      "value": "2",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "mode": {
+      "value": "pretty",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "xml-to-json-converter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "mode": {
+      "value": "xml-json",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "<book id=\"1\"><title>Example</title></book>",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "aspect-ratio-calculator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "width": {
+      "value": "1920",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "height": {
+      "value": "1080",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "mode": {
+      "value": "width",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "target": {
+      "value": "1280",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "image-metadata-remover": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "image/png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "image-pixelator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "selection-canvas": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "x": {
+      "value": "0",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "y": {
+      "value": "0",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "width": {
+      "value": "100",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "height": {
+      "value": "100",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "block": {
+      "value": "16",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "bulk-image-resizer": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "width": {
+      "value": "800",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "height": {
+      "value": "600",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "mode": {
+      "value": "fit",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "image/png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "hex-to-rgb": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "#336699",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "colour-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "uuid-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "count": {
+      "value": "5",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "json-to-typescript": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "name": {
+      "value": "ApiResponse",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "{\"id\":42,\"name\":\"Alex\",\"active\":true,\"tags\":[\"one\",\"two\"],\"profile\":{\"city\":\"London\"}}",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "file-size-converter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "value": {
+      "value": "1024",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "from": {
+      "value": "KiB",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "to": {
+      "value": "MiB",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "image-to-base64": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "mode": {
+      "value": "encode",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "encode-fields": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "decode-fields": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "source": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "format": {
+      "value": "image/png",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "keyword-counter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "The quick brown fox jumps over the lazy dog.\n\nThe fox is quick.",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "keyword": {
+      "value": "quick",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "paragraph-counter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "The quick brown fox jumps over the lazy dog.\n\nThe fox is quick.",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "character-frequency-counter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "Hello, hello!",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ignore-case": {
+      "value": "",
+      "disabled": false,
+      "checked": true,
+      "hidden": false
+    },
+    "ignore-space": {
+      "value": "",
+      "disabled": false,
+      "checked": true,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "japanese-character-counter": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "こんにちは。日本語とカタカナ 123 English",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "text-similarity-checker": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "The quick brown fox jumps.",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "second": {
+      "value": "The brown fox runs.",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "shuffle-letters-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "source": {
+      "value": "BuddyTech makes tools",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "mode": {
+      "value": "all",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "count": {
+      "value": "5",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "fake-words-generator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "count": {
+      "value": "10",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "syllables": {
+      "value": "2",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "win-loss-tie-percentage-calculator": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "wins": {
+      "value": "12",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "losses": {
+      "value": "6",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "ties": {
+      "value": "2",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  },
+  "twitch-emote-resizer": {
+    "main": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "phase2-form": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-file": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "run": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "image-preview": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": true
+    },
+    "output": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    },
+    "copy": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "download": {
+      "value": "",
+      "disabled": true,
+      "checked": false,
+      "hidden": false
+    },
+    "result": {
+      "value": "",
+      "disabled": false,
+      "checked": false,
+      "hidden": false
+    }
+  }
+}
