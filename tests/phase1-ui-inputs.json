@@ -1,0 +1,1080 @@
+{
+  "text-reverser": {
+    "source": {
+      "value": "Hello, BuddyTech!",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "characters",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "case-converter": {
+    "source": {
+      "value": "hello from BUDDYTECH! this is a test.",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "upper",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "remove-duplicate-lines": {
+    "source": {
+      "value": "Apple\nBanana\nApple\nCherry\nBanana",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "ignore-case": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "trim": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "remove-blank": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "remove-line-breaks": {
+    "source": {
+      "value": "First line\nSecond line\nThird line",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "space",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "trim": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "alphabetical-order-sorter": {
+    "source": {
+      "value": "pear\nApple\nitem 10\nitem 2\nbanana",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "asc",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "numeric": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "ignore-case": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "remove-blank": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "find-and-replace-text": {
+    "source": {
+      "value": "Hello world!\nHello BuddyTech!",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "find": {
+      "value": "Hello",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "replacement": {
+      "value": "Hi",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "ignore-case": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "regex": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "px-to-rem-converter": {
+    "value": {
+      "value": "24",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "root": {
+      "value": "16",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "mode": {
+      "value": "px-rem",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "random-pin-generator": {
+    "length": {
+      "value": "6",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "count": {
+      "value": "5",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "csv-to-qif-converter": {
+    "source-file": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "source": {
+      "value": "Date,Amount,Payee,Memo,Category\n2026-12-01,-12.50,Example shop,Sample,Shopping\n2026-12-02,100.00,Example deposit,,Income",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "delimiter": {
+      "value": ",",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "date-format": {
+      "value": "iso",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "account": {
+      "value": "Bank",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "date-field": {
+      "value": "Date",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "amount-field": {
+      "value": "Amount",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "payee-field": {
+      "value": "Payee",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "memo-field": {
+      "value": "Memo",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "category-field": {
+      "value": "Category",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "vcf-to-csv-converter": {
+    "mode": {
+      "value": "vcf-csv",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "source-file": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "source": {
+      "value": "BEGIN:VCARD\nVERSION:3.0\nFN:Alex Rivera\nN:Rivera;Alex;;;\nEMAIL:alex@example.com\nTEL:1234567890\nEND:VCARD",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "delimiter": {
+      "value": ",",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "safe": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "base32-encoder": {
+    "source": {
+      "value": "hello",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "encode",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "mime-encoder": {
+    "source": {
+      "value": "Caf\u00e9 au lait",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "b",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "ascii-encoder": {
+    "source": {
+      "value": "ABC",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "mode": {
+      "value": "encode",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "radix": {
+      "value": "10",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "colour-shade-generator": {
+    "colour": {
+      "value": "#4F46E5",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "swatches": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "div"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "css-text-gradient-generator": {
+    "color1": {
+      "value": "#23558D",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "color2": {
+      "value": "#A34BF0",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "angle": {
+      "value": "90",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "mode": {
+      "value": "css",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "preview": {
+      "value": "BuddyTech gradient",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "preview-text": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "div"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "text-difference-checker": {
+    "source": {
+      "value": "First line\nOld content\nFinal line",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "second": {
+      "value": "First line\nNew content\nFinal line",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "android-app-icon-generator": {
+    "image-file": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "background": {
+      "value": "#FFFFFF",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "icon-preview": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "canvas"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "cron-expression-generator": {
+    "mode": {
+      "value": "unix",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "source": {
+      "value": "0 9 * * MON-FRI",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "start": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "zone": {
+      "value": "UTC",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "diceware-passphrase-generator": {
+    "count": {
+      "value": "8",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "separator": {
+      "value": " ",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  },
+  "csv-to-json": {
+    "mode": {
+      "value": "csv-json",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "source-file": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "source": {
+      "value": "name,score\nAlex,42",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "delimiter": {
+      "value": ",",
+      "checked": false,
+      "disabled": false,
+      "tag": "select"
+    },
+    "typed": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "input"
+    },
+    "safe": {
+      "value": "",
+      "checked": true,
+      "disabled": false,
+      "tag": "input"
+    },
+    "run": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "button"
+    },
+    "output": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "textarea"
+    },
+    "copy": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "download": {
+      "value": "",
+      "checked": false,
+      "disabled": true,
+      "tag": "button"
+    },
+    "result": {
+      "value": "",
+      "checked": false,
+      "disabled": false,
+      "tag": "p"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  "text-reverser",
+  "case-converter",
+  "remove-duplicate-lines",
+  "remove-line-breaks",
+  "alphabetical-order-sorter",
+  "find-and-replace-text",
+  "px-to-rem-converter",
+  "random-pin-generator",
+  "csv-to-qif-converter",
+  "vcf-to-csv-converter",
+  "base32-encoder",
+  "mime-encoder",
+  "ascii-encoder",
+  "colour-shade-generator",
+  "css-text-gradient-generator",
+  "text-difference-checker",
+  "android-app-icon-generator",
+  "cron-expression-generator",
+  "diceware-passphrase-generator",
+  "csv-to-json"
+]
