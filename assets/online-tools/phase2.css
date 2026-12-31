@@ -1,0 +1,13 @@
+/* Phase 2 additions scoped to the existing online-tool layout. */
+.phase2 .p2-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end}
+.phase2 .p2-row .pdf-field{min-width:0}
+.phase2 .p2-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:var(--pdf-text)}
+.phase2 .p2-check input{width:auto;margin-top:5px}
+.phase2 .p2-preview{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--pdf-border);background:repeating-conic-gradient(#e4e7ec 0% 25%,#fff 0% 50%) 50%/20px 20px;border-radius:8px}
+.phase2 #selection-canvas{cursor:crosshair;touch-action:none}
+.phase2 [hidden]{display:none!important}
+.phase2 .p2-note{font-size:.88rem;margin:8px 0;color:var(--pdf-muted)}
+.phase2 #colour-preview{min-height:72px;border-radius:10px;border:1px solid var(--pdf-border);display:grid;place-items:center;color:white;text-shadow:0 1px 4px #000,0 0 2px #000;font-weight:700;margin:12px 0}
+.phase2 .p2-cross-promo{margin:22px 0;padding:18px;border:1px solid var(--pdf-border);background:var(--pdf-soft);border-radius:12px}
+.phase2 .p2-cross-promo h2{font-size:1.2rem;margin-bottom:8px}
+.phase2 .p2-cross-promo p{margin-bottom:12px}
