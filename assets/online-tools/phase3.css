@@ -1,0 +1,13 @@
+/* Phase 3 additions scoped to the existing tool layout. */
+.phase3 [hidden]{display:none!important}
+.phase3 .p3-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end}
+.phase3 .p3-row .pdf-field{min-width:0}
+.phase3 .p3-note{font-size:.88rem;margin:8px 0;color:var(--pdf-muted)}
+.phase3 .p3-check{display:flex;align-items:flex-start;gap:9px;margin:12px 0;color:var(--pdf-text)}
+.phase3 .p3-check input{width:auto;margin-top:5px}
+.phase3 .p3-preview{display:block;max-width:100%;height:auto;margin:12px auto;border:1px solid var(--pdf-border);background:repeating-conic-gradient(#e4e7ec 0% 25%,#fff 0% 50%) 50%/20px 20px;border-radius:8px}
+.phase3 #picker-canvas{cursor:crosshair;touch-action:manipulation}
+.phase3 #colour-preview{min-height:72px;border-radius:10px;border:1px solid var(--pdf-border);display:grid;place-items:center;color:white;text-shadow:0 1px 4px #000,0 0 2px #000;font-weight:700;margin:12px 0}
+.phase3 .p3-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:16px 0}
+.phase3 .p3-swatch{display:flex;align-items:end;justify-content:center;min-height:100px;border:1px solid var(--pdf-border);border-radius:8px;padding:7px;cursor:pointer}
+.phase3 .p3-swatch span{background:#fff;color:#17263a;display:inline-block;padding:4px 7px;border-radius:5px;font-weight:600;font-size:.86rem}
