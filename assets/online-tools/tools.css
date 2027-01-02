@@ -4,8 +4,8 @@
   --pdf-text: #17263a;
   --pdf-muted: #526071;
   --pdf-border: #dce2e8;
-  --pdf-accent: #23558d;
-  --pdf-primary: #23558d;
+  --pdf-accent: #0f766e;
+  --pdf-primary: #0f766e;
   --pdf-soft: color-mix(in srgb, var(--pdf-surface) 94%, var(--pdf-accent));
   --pdf-success: color-mix(in srgb, var(--pdf-text) 70%, #15805a);
   --pdf-success-bg: color-mix(in srgb, var(--pdf-surface) 92%, #24a878);
@@ -97,16 +97,17 @@
 .pdf-main .tool-card,.pdf-main .work-panel,.pdf-main .side-panel{background:#fff;background-image:none;border-color:var(--pdf-border);color:var(--pdf-text)}
 .pdf-main .tool-card p,.pdf-main .work-panel p:not(.tool-result){color:var(--pdf-muted)}
 .pdf-main .tool-card:focus-visible,.pdf-main textarea:focus-visible{outline:3px solid var(--pdf-accent);outline-offset:3px}
-.pdf-main .tool-icon{background:#e8f1fb;color:#23558d}
+.pdf-main .tool-icon{background:#e0f5ef;color:#0f766e}
 .pdf-main .tool-card[href="../pdf-tools/index.html"] .tool-icon{font-size:1rem}
 .pdf-main .privacy-strip{background:#eaf7f0;color:#174b36;border-color:#bedfce}
 .pdf-main .privacy-strip strong{color:#176345}
 .pdf-main .privacy-strip>span{background:#167c57;color:#fff}
-.pdf-main .btn{background:#23558d;color:#fff;border:1px solid #23558d}
-.pdf-main .btn:hover:not(:disabled){background:#194575;color:#fff}
-.pdf-main .btn.secondary{background:#f3f6fa;color:#23558d;border-color:#cddbe8}
-.pdf-main .btn.secondary:hover:not(:disabled){background:#e5edf7;color:#194575}
+.pdf-main .btn{background:#0f766e;color:#fff;border:1px solid #0f766e}
+.pdf-main .btn:hover:not(:disabled){background:#115e59;color:#fff}
+.pdf-main .btn.secondary{background:#f3f6fa;color:#0f766e;border-color:#cddbe8}
+.pdf-main .btn.secondary:hover:not(:disabled){background:#d5efe8;color:#115e59}
 .pdf-main .tool-result{color:var(--pdf-text);overflow-wrap:anywhere}
 .pdf-main .pdf-breadcrumb a,.pdf-main .related-links a,.pdf-main .tool-link{color:var(--pdf-accent)}
 .pdf-main .editor-grid>div{min-width:0}
 .pdf-main .scroll-table input{min-width:0}
+
