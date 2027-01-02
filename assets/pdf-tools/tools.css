@@ -4,8 +4,8 @@
   --pdf-text: var(--text, #17263a);
   --pdf-muted: var(--muted, #526071);
   --pdf-border: var(--line, #dce2e8);
-  --pdf-accent: var(--accent, #23558d);
-  --pdf-primary: var(--indigo, #193b60);
+  --pdf-accent: var(--accent, #0f766e);
+  --pdf-primary: var(--indigo, #115e59);
   --pdf-soft: color-mix(in srgb, var(--pdf-surface) 94%, var(--pdf-accent));
   --pdf-success: color-mix(in srgb, var(--pdf-text) 70%, #15805a);
   --pdf-success-bg: color-mix(in srgb, var(--pdf-surface) 92%, #24a878);
@@ -88,3 +88,4 @@
 @media(max-width:850px){.pdf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pdf-workbench{grid-template-columns:1fr}.related-links{grid-template-columns:repeat(2,minmax(0,1fr))}.pdf-main{padding-top:32px}}
 @media(max-width:520px){.pdf-main{padding-top:25px;width:calc(100% - 30px)}.pdf-title h1{font-size:2rem}.pdf-title .lead{font-size:.98rem}.pdf-grid{grid-template-columns:1fr;gap:11px}.tool-card{min-height:0;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:13px;padding:16px}.tool-card>div{grid-column:auto;gap:4px}.tool-card h2{font-size:1.07rem}.tool-card p{font-size:.85rem}.tool-link{position:static}.tool-icon{width:44px;height:44px}.work-panel,.side-panel{padding:16px}.dropzone{min-height:195px;padding:15px}.related-links{grid-template-columns:1fr}.privacy-strip{font-size:.86rem}.privacy-strip>span{width:22px;height:22px}.file-row{flex-wrap:wrap;align-items:center}.file-info{min-width:145px}}
 @media(prefers-reduced-motion:reduce){.tool-card,.dropzone,.pdf-main .btn{transition:none}.tool-card:hover,.pdf-main .btn:hover{transform:none}}
+
