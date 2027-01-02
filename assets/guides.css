@@ -10,7 +10,7 @@
 .guide-results{font-size:.9rem;margin:0 0 18px}
 .guides-page [hidden]{display:none!important}
 .guide-card{display:flex;flex-direction:column;gap:13px;min-width:0;background:linear-gradient(155deg,#141e34,#10182a);transition:border-color .2s}
-.guide-card:hover,.guide-card:focus-within{border-color:#6561ab}
+.guide-card:hover,.guide-card:focus-within{border-color:#378d83}
 .guide-card-topic{display:flex;align-items:center;gap:13px}
 .guide-card-topic img{flex:none;border-radius:12px}
 .guide-card-topic p{font-weight:650;color:var(--accent);font-size:.85rem}
@@ -33,3 +33,4 @@
 .guide-article a:not(.btn){text-decoration:underline;text-underline-offset:3px}
 .guide-article section:last-child{border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:580px){.guide-filters{grid-template-columns:1fr;gap:12px}.guide-hero{margin-bottom:30px}.guide-article{margin-bottom:36px}.guide-article-heading>p:last-child{font-size:1rem}}
+
