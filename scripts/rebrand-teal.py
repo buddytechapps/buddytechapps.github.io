@@ -71,13 +71,21 @@ a:focus-visible{{outline-color:#0f766e}}
 
 
 def prepare(root):
-    studio=(root/FILES[0]).read_text(encoding='utf-8')
+    studio_path=root/FILES[0]
+    if studio_path.is_symlink() or not studio_path.is_file() or root not in studio_path.resolve().parents:
+        raise ValueError('Missing or unsafe required asset: assets/studio.css')
+    studio=studio_path.read_text(encoding='utf-8')
     light=bool(re.search(r'color-scheme\s*:\s*light|--bg\s*:\s*#(?:fff|ffffff)\b',studio,re.I))
     changes={}
     for name in FILES:
         path=root/name
-        if path.is_symlink() or not path.is_file() or root not in path.resolve().parents:
-            raise ValueError(f'Missing or unsafe asset: {name}')
+        if path.is_symlink() or root not in path.resolve().parents:
+            raise ValueError(f'Unsafe asset: {name}')
+        if not path.exists():
+            print('Optional asset not present; skipped:',name)
+            continue
+        if not path.is_file():
+            raise ValueError(f'Not a regular asset file: {name}')
         original=path.read_text(encoding='utf-8')
         patched=patch_file(name,original,light)
         if original!=patched:
